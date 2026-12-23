@@ -88,7 +88,7 @@ class VoiceManager(
     fun speak(text: String) {
         if (!ttsReady) return
         val clean = text
-            .replace(Regex("\[(idle|listening|thinking|speaking|happy)]"), "")
+            .replace(Regex("\\[(idle|listening|thinking|speaking|happy)\\]"), "")
             .replace("*", "")
             .replace("#", "")
             .trim()

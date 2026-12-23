@@ -195,7 +195,7 @@ class GeminiClient(private val deviceActions: DeviceActions) {
             toolExecuted != null -> LindaState.HAPPY
             else -> LindaState.SPEAKING
         }
-        val clean = raw.replace(Regex("\[(idle|listening|thinking|speaking|happy)]", RegexOption.IGNORE_CASE), "").trim()
+        val clean = raw.replace(Regex("\\[(idle|listening|thinking|speaking|happy)\\]", RegexOption.IGNORE_CASE), "").trim()
         return LindaReply(clean, state, toolExecuted)
     }
 }
