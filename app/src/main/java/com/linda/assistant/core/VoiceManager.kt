@@ -55,16 +55,17 @@ class VoiceManager(
                 override fun onBeginningOfSpeech() {}
                 override fun onRmsChanged(rmsdB: Float) {
                     val norm = ((rmsdB + 2f) / 12f).coerceIn(0f, 1f)
-                    onRmsChanged(norm)
+                    // Calificado: sin "this@VoiceManager" se llamaría a sí misma (recursión infinita)
+                    this@VoiceManager.onRmsChanged(norm)
                 }
                 override fun onBufferReceived(buffer: ByteArray?) {}
-                override fun onEndOfSpeech() { onRmsChanged(0f) }
+                override fun onEndOfSpeech() { this@VoiceManager.onRmsChanged(0f) }
                 override fun onError(error: Int) {
-                    onRmsChanged(0f)
+                    this@VoiceManager.onRmsChanged(0f)
                     onSpeechError("No pude escucharte bien. Intenta de nuevo.")
                 }
                 override fun onResults(results: Bundle?) {
-                    onRmsChanged(0f)
+                    this@VoiceManager.onRmsChanged(0f)
                     val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                     if (!text.isNullOrBlank()) {
                         onSpeechResult(text)
