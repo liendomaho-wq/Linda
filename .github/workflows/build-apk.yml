@@ -23,7 +23,23 @@ jobs:
           gradle-version: '8.7'
 
       - name: Compilar APK Debug
-        run: gradle assembleDebug --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon 2>&1 | tee build.log
+
+      - name: Mostrar errores de compilación
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          # Errores de Kotlin/recursos y, si los hay, el bloque "What went wrong" de Gradle
+          {
+            grep -E '^e: |error:|ERROR:' build.log | head -n 40 || true
+            sed -n '/What went wrong/,/^\* Try/p' build.log | head -n 60
+          } > errores.txt
+          { echo '### Errores de compilación'; echo '```'; cat errores.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # %0A es el salto de línea dentro de una anotación de GitHub
+          msg=$(sed 's/%/%25/g' errores.txt | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Errores de compilación::$msg"
 
       - name: Subir APK listo para instalar
         uses: actions/upload-artifact@v4
