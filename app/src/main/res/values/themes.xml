@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Linda" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#081118</item>
+        <item name="android:navigationBarColor">#081118</item>
+        <item name="android:windowBackground">#081118</item>
+    </style>
+</resources>
